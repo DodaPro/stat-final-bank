@@ -1,0 +1,1325 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>بنك أسئلة تحليل إحصائي - الفاينل - د. أماني الجرواني</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ["Tajawal", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- MathJax for rendering Mathematical Equations -->
+    <script>
+      MathJax = {
+        tex: {
+          inlineMath: [
+            ["$", "$"],
+            ["\\(", "\\)"],
+          ],
+          displayMath: [
+            ["$$", "$$"],
+            ["\\[", "\\]"],
+          ],
+        },
+        svg: { fontCache: "global" },
+      };
+    </script>
+    <script
+      type="text/javascript"
+      id="MathJax-script"
+      async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"
+    ></script>
+
+    <style>
+      html,
+      body {
+        max-width: 100%;
+        overflow-x: hidden;
+      }
+      body {
+        font-family: "Tajawal", sans-serif;
+        transition:
+          background-color 0.3s,
+          color 0.3s;
+      }
+      .tab-btn.active {
+        border-bottom: 3px solid #3b82f6;
+        color: #3b82f6;
+        font-weight: 800;
+      }
+      .dark .tab-btn.active {
+        border-bottom-color: #60a5fa;
+        color: #60a5fa;
+      }
+      .math-text {
+        direction: ltr !important;
+        display: inline-block;
+        max-width: 100%;
+        vertical-align: middle;
+        font-family: serif;
+        font-size: 1.1em;
+      }
+      .math-text mjx-container {
+        max-width: 100% !important;
+      }
+      .math-text mjx-container[jax="SVG"] > svg {
+        max-width: 100%;
+        height: auto;
+      }
+      #essay-container .math-text {
+        direction: rtl !important;
+        display: block;
+        text-align: right;
+        line-height: 2.1;
+        white-space: normal;
+      }
+      #essay-container .math-text mjx-container {
+        display: inline-block;
+        vertical-align: middle;
+        font-size: 0.92em !important;
+      }
+      #essay-container .math-text mjx-container {
+        max-width: 100% !important;
+        margin: 0 2px;
+      }
+      #essay-container .math-text mjx-container[jax="SVG"] > svg {
+        max-width: 100%;
+        height: auto;
+      }
+      .essay-text {
+        direction: rtl;
+        text-align: right;
+        line-height: 2.1;
+        word-spacing: 0.05em;
+      }
+      .essay-text mjx-container {
+        max-width: 100% !important;
+        margin: 0 2px;
+      }
+      .essay-text mjx-container[jax="SVG"] > svg {
+        max-width: 100%;
+        height: auto;
+      }
+      .answer-box {
+        display: block;
+        padding-bottom: 2px;
+      }
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 10px;
+      }
+      .dark ::-webkit-scrollbar-thumb {
+        background: #475569;
+      }
+      .question-card {
+        /* animation removed: a paused/throttled animation could leave a card invisible */
+        transition: box-shadow 0.2s ease;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+          transform: translateY(5px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+    </style>
+  </head>
+  <body
+    class="bg-slate-50 text-slate-800 dark:bg-slate-900 dark:text-slate-200 antialiased selection:bg-blue-200 dark:selection:bg-blue-900 w-full overflow-x-hidden"
+  >
+    <!-- Header (Compact & Mobile Friendly) -->
+    <header
+      class="bg-white dark:bg-slate-800 shadow-sm sticky top-0 z-50 border-b border-slate-200 dark:border-slate-700 transition-colors"
+    >
+      <div
+        class="max-w-7xl mx-auto px-3 py-2 sm:px-6 lg:px-8 flex justify-between items-center gap-2"
+      >
+        <div class="flex-1 overflow-hidden">
+          <h1
+            class="text-base sm:text-xl md:text-2xl font-extrabold text-blue-800 dark:text-blue-400 truncate"
+          >
+            تحليل إحصائي
+          </h1>
+          <p
+            class="text-[10px] sm:text-xs text-slate-500 dark:text-slate-400 truncate"
+          >
+            الفاينل · د. أماني الجرواني · مراجعة المحاضرة 11
+          </p>
+        </div>
+        <div class="flex items-center gap-1 sm:gap-3">
+          <button
+            onclick="toggleDarkMode()"
+            id="theme-toggle"
+            class="p-1.5 sm:p-2 rounded-lg bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-600 transition"
+            title="تغيير المظهر"
+          >
+            🌙
+          </button>
+          <div
+            class="bg-blue-50 dark:bg-blue-900/40 text-blue-800 dark:text-blue-300 px-2 sm:px-4 py-1 sm:py-1.5 rounded-lg font-bold text-xs sm:text-sm border border-blue-200 dark:border-blue-800 whitespace-nowrap"
+          >
+            النتيجة:
+            <span
+              id="score-counter"
+              class="text-blue-600 dark:text-blue-400 text-sm sm:text-base"
+              >0</span
+            >
+          </div>
+          <button
+            onclick="resetProgress()"
+            class="p-1.5 sm:p-2 px-2 sm:px-3 rounded-lg bg-red-50 dark:bg-red-900/30 text-red-600 dark:text-red-400 border border-red-200 dark:border-red-800 hover:bg-red-100 dark:hover:bg-red-900/50 transition font-bold text-xs sm:text-sm flex items-center gap-1"
+          >
+            <span>🔄</span> <span class="hidden sm:inline">تصفير</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav
+      class="bg-white/80 dark:bg-slate-800/80 backdrop-blur-md shadow-sm overflow-x-auto sticky top-[52px] sm:top-[60px] z-40 border-b border-slate-200 dark:border-slate-700 transition-colors"
+    >
+      <div class="max-w-7xl mx-auto flex whitespace-nowrap px-1">
+        <button
+          onclick="switchTab('mcq')"
+          id="tab-mcq"
+          class="tab-btn active flex-1 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition font-bold text-sm sm:text-base outline-none border-b-3 border-transparent"
+        >
+          اختياري (6)
+        </button>
+        <button
+          onclick="switchTab('tf')"
+          id="tab-tf"
+          class="tab-btn flex-1 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition font-bold text-sm sm:text-base outline-none border-b-3 border-transparent"
+        >
+          صح وخطأ (46)
+        </button>
+        <button
+          onclick="switchTab('essay')"
+          id="tab-essay"
+          class="tab-btn flex-1 px-4 py-3 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition font-bold text-sm sm:text-base outline-none border-b-3 border-transparent"
+        >
+          أمثلة محلولة (27)
+        </button>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6">
+      <section id="content-mcq" class="tab-content block">
+        <div id="mcq-container" class="space-y-4 sm:space-y-6"></div>
+      </section>
+
+      <section id="content-tf" class="tab-content hidden">
+        <div
+          id="tf-container"
+          class="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6"
+        ></div>
+      </section>
+
+      <section id="content-essay" class="tab-content hidden">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">
+            كل الأمثلة اللي في مراجعة المحاضرة 11 بترتيبها (من الشريحة 18 لـ 42)، بالسؤال وخطوات الحل زي ما هي في المحاضرة. الأمثلة اللي مكتوب عليها «إجابة محسوبة» خياراتها كانت فاضية في المحاضرة، فالحل محسوب عندنا بالقانون ومتأكَّد منه بالحساب.
+          </p>
+          <button
+            onclick="revealAllEssays()"
+            id="essay-reveal-all"
+            class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-4 py-2 rounded-xl text-xs sm:text-sm shadow-sm transition"
+          >
+            إظهار كل الإجابات
+          </button>
+        </div>
+        <div id="essay-container" class="space-y-6"></div>
+      </section>
+
+
+      <section id="content-review" class="tab-content hidden">
+      </section>
+
+    </main>
+
+    <!-- Scripts & Data -->
+    <script>
+      // Dark Mode Logic
+      const htmlEl = document.documentElement;
+      const toggleBtn = document.getElementById("theme-toggle");
+
+      function initTheme() {
+        const stored = localStorage.getItem("theme");
+        if (
+          stored === "dark" ||
+          (!stored && window.matchMedia("(prefers-color-scheme: dark)").matches)
+        ) {
+          htmlEl.classList.add("dark");
+          toggleBtn.innerText = "☀️";
+        } else {
+          htmlEl.classList.remove("dark");
+          toggleBtn.innerText = "🌙";
+        }
+      }
+      initTheme();
+
+      function toggleDarkMode() {
+        if (htmlEl.classList.contains("dark")) {
+          htmlEl.classList.remove("dark");
+          localStorage.setItem("theme", "light");
+          toggleBtn.innerText = "🌙";
+        } else {
+          htmlEl.classList.add("dark");
+          localStorage.setItem("theme", "dark");
+          toggleBtn.innerText = "☀️";
+        }
+      }
+
+      // Data
+      const mcqData = [
+ {
+  "q": "إذا كانت البيانات التالية تعبر عن درجات الطلاب في مقرر اللغة العربية: 14، 20، 12، 15، 27، 14، 23<br><b>الوسط الحسابي هو</b>",
+  "opts": [
+   "A. 12",
+   "B. 17.86",
+   "C. 20",
+   "D. غير ذلك"
+  ],
+  "a": 1,
+  "src": "شريحة 9",
+  "hint": "",
+  "h": "",
+  "lec": "المحاضرة 11 (مراجعة) — شريحة 9"
+ },
+ {
+  "q": "نفس البيانات: 14، 20، 12، 15، 27، 14، 23<br><b>الوسيط هو</b>",
+  "opts": [
+   "A. 12",
+   "B. 15",
+   "C. 20",
+   "D. غير ذلك"
+  ],
+  "a": 1,
+  "src": "شريحة 9",
+  "hint": "",
+  "h": "",
+  "lec": "المحاضرة 11 (مراجعة) — شريحة 9"
+ },
+ {
+  "q": "نفس البيانات: 14، 20، 12، 15، 27، 14، 23<br><b>المنوال هو</b>",
+  "opts": [
+   "A. 12",
+   "B. 14",
+   "C. 20",
+   "D. غير ذلك"
+  ],
+  "a": 1,
+  "src": "شريحة 9",
+  "hint": "",
+  "h": "",
+  "lec": "المحاضرة 11 (مراجعة) — شريحة 9"
+ },
+ {
+  "q": "إذا كانت: ∑P₁Q₀ = 170، ∑P₁Q₁ = 270، ∑P₀Q₀ = 150، ∑P₀Q₁ = 220<br><b>الرقم القياسي باستخدام سنة الأساس</b>",
+  "opts": [
+   "A. (فاضي في الشريحة)",
+   "B. 113.33",
+   "C. (فاضي في الشريحة)",
+   "D. غير ذلك"
+  ],
+  "a": 1,
+  "src": "شريحة 10",
+  "hint": "",
+  "h": "",
+  "lec": "المحاضرة 11 (مراجعة) — شريحة 10"
+ },
+ {
+  "q": "نفس البيانات: ∑P₁Q₀ = 170، ∑P₁Q₁ = 270، ∑P₀Q₀ = 150، ∑P₀Q₁ = 220<br><b>الرقم القياس الأمثل للأسعار</b>",
+  "opts": [
+   "A. (فاضي في الشريحة)",
+   "B. (فاضي في الشريحة)",
+   "C. 117.93",
+   "D. غير ذلك"
+  ],
+  "a": 2,
+  "src": "شريحة 10",
+  "hint": "",
+  "h": "",
+  "lec": "المحاضرة 11 (مراجعة) — شريحة 10"
+ },
+ {
+  "q": "نفس البيانات: ∑P₁Q₀ = 170، ∑P₁Q₁ = 270، ∑P₀Q₀ = 150، ∑P₀Q₁ = 220<br><b>دلالة الرقم القياسي الأمثل للأسعار</b>",
+  "opts": [
+   "A. (فاضي في الشريحة)",
+   "B. زيادة في الأسعار",
+   "C. (فاضي في الشريحة)",
+   "D. (فاضي في الشريحة)"
+  ],
+  "a": 1,
+  "src": "شريحة 10",
+  "hint": "",
+  "h": "",
+  "lec": "المحاضرة 11 (مراجعة) — شريحة 10"
+ }
+];;
+
+      const tfData = [
+ {
+  "q": "المدى هو (أكبر قيمة – أصغر قيمة)",
+  "a": true,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "الوسط الحسابي هو مجموع البيانات",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "الوسيط للبيانات غير المبوبة لا يشترط الترتيب",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "من مقاييس النزعة المركزية الانحراف المعياري",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "من مقاييس التشتت الوسيط",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "المنوال هو أكثر القيم تكرارا",
+  "a": true,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "SPSS يستخدم لحساب مقاييس النزعة المركزية",
+  "a": true,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "الإحصاء تستخدم لتحديد المعلمة",
+  "a": true,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "المعلمة تمثل الحقيقة الكاملة",
+  "a": true,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "التقدير بنقطة أكثر دقة من التقدير بفترة",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "حجم العينة يقل بزيادة التباين",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "درجة الثقة تزيد من حجم العينة",
+  "a": true,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "كلما قل هامش خطأ المعاينة يقل حجم العينة",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "الاختبارات المعلمية تتبع توزيع عشوائي",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "الاختبارات اللامعلمية تتبع التوزيع الطبيعي",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "توزيع Z يستخدم بمعلومية بيانات المجتمع",
+  "a": true,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "توزيع T يستخدم بمعلومية بيانات العينة",
+  "a": true,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "يتم رفض الفرض العدم إذا كانت T الجدولية أكبر من المحسوبة",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "يتم رفض الفرض العدم إذا كانت Z الجدولية أكبر من المحسوبة",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "اختبار كاي يتبع الاختبارات المعلمية",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "اختبار كاي يستنتج وجود فروق جوهرية من عدمه",
+  "a": true,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "يتم دراسة الفرض البديل في الاختبار",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "الانحراف المعياري يكافئ التباين",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "الرقم القياسي باستخدام سنة الأساس هو لاسبير",
+  "a": true,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "الرقم القياسي باستخدام سنة المقارنة هو باش",
+  "a": true,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "الرقم القياسي الأمثل هو فيشر",
+  "a": true,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "تتراوح قيمة معامل الارتباط بين 0 و +1",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "تتراوح قيمة معامل الارتباط بين +1 و -1",
+  "a": true,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "تعتبر دراسة الانحدار تطبيق مباشر على مقاييس النزعة المركزية",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "دراسة السلاسل الزمنية تطبيق مباشر على الانحدار",
+  "a": true,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "عدد فضاء العينة عند رمي حجر نرد مرة واحدة = 12",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "عدد فضاء العينة عند رمي حجر نرد مرة واحدة = 6",
+  "a": true,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "عند إلقاء قطعة معدنية مرتين يكون فضاء العينة = 4",
+  "a": true,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "عند إلقاء قطعة معدنية ثلاث مرات يكون فضاء العينة = 8",
+  "a": true,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "إذا كانت R=0 يكون الارتباط طردي",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "إذا كانت R=1 يكون الارتباط عكسي",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "إذا كانت R=0.8 يكون الارتباط قوي",
+  "a": true,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "معامل الارتباط الكلي يشترط أن يكون قيمة موجبة",
+  "a": true,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "الانحدار المتعدد يشترط أكثر من متغير مستقل",
+  "a": true,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "الانحدار الخطي يشترط متغير واحد مستقل",
+  "a": true,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "في توزيع برنوللي إذا كانت P=0.5 فإن Q=1.5",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "في توزيع برنوللي إذا كانت P=0.3 فإن Q=0.7",
+  "a": true,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "في توزيع برنوللي التباين = الوسط الحسابي",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "يمكن أن يتواجد الارتباط التام بشكل سهل في الواقع",
+  "a": false,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "SPSS يستخدم لحساب مقاييس التشتت",
+  "a": true,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ },
+ {
+  "q": "SPSS يستخدم لحساب مقاييس النزعة المركزية",
+  "a": true,
+  "hint": "",
+  "h": "",
+  "lec": ""
+ }
+];;
+
+      const essayData = [
+ {
+  "q": "مثال: دراسة تأثير الفيتامينات في الجسم لدى عينة من الأشخاص الرياضيين، علمًا بأن الانحراف المعياري لنسبة الفيتامين المتناول من دراسات سابقة على الأشخاص يساوي 10%، ومقدار الخطأ الذي نقبل به هو 5%. فما هو الحد الأدنى لحجم العينة؟",
+  "s": "σ = 10 ، E = 5<br>n = (1.96)² × σ² / E²<br>= (1.96)² × 10² / 5²<br>= (3.84) × 100 / 25<br>= 15.36<br><b>العدد المطلوب هو 16 شخص</b> (لا يوجد كسور في عدد الأشخاص).",
+  "exp": "",
+  "badge": ""
+ },
+ {
+  "q": "مثال: في دراسة عشوائية شملت 3500 شخصًا أفاد 60% منهم أن لعبتهم المفضلة هي كرة القدم.<br>(A) ما هامش خطأ المعاينة؟<br>(B) ما الفترة الممكنة التي تتضمن نسبة المجتمع الذين أفادوا أن كرة القدم هي لعبتهم المفضلة؟",
+  "s": "A: هامش خطأ المعاينة ≈ ± 1/√n ≈ ± 1/√3500 ≈ ± 0.0169<br>هامش خطأ المعاينة = 1.690% تقريبًا.<br>B: 60 ± 1.69<br>الفترة الممكنة = [58.31% ، 61.69%] — فترة الثقة لمتوسط المجتمع.",
+  "exp": "",
+  "badge": ""
+ },
+ {
+  "q": "مثال: أُخذت عينة حجمها 5000 وحدة، بعد ذلك تم حساب مقدار لمتوسط حجم العينة هو 6.4 والانحراف المعياري لبيانات العينة S = 2.121. احسب مقدار الخطأ في المعاينة.",
+  "s": "مقدار خطأ المعاينة يُحسب من خلال قسمة الانحراف المعياري على الجذر التربيعي لحجم العينة:<br>S/√N = 2.121/√5000 = 3.0%<br>خطأ المعاينة هو 3.0%.",
+  "exp": "",
+  "badge": ""
+ },
+ {
+  "q": "مثال: في دراسة مسحية عشوائية شملت 3400 شخصًا أفاد 30% منهم أنهم يفضلون مشاهدة مباريات كرة القدم.<br>(a) ما هامش خطأ المعاينة؟<br>(b) ما الفترة الممكنة التي تتضمن نسبة المجتمع الذين أفادوا أنهم يفضلون مشاهدة مباريات كرة القدم؟",
+  "s": "هامش خطأ المعاينة ≈ ± 1/√n ≈ ± 1/√3400 ≈ ± 0.01714<br>هامش خطأ المعاينة = 1.714% تقريبًا.<br>30% − 1.714% = 28.29% ، 30% + 1.714% = 31.71%<br>الفترة الممكنة = [28.29% ، 31.71%].",
+  "exp": "",
+  "badge": ""
+ },
+ {
+  "q": "مثال: تنتج إحدى الشركات الغذائية نوعًا من المنتجات الغذائية، قام مدير مراقبة الإنتاج بسحب عينة عشوائية حجمها 40 ووجد أن المتوسط 13 جرامًا، والانحراف المعياري 2.4 جرام، فأذا أراد قسم مراقبة الإنتاج تقدير فترة ثقة 95% لمتوسط كمية الكربوهيدرات في العبوات إذا كان وزن الكربوهيدرات يتبع التوزيع الطبيعي، احسب: أ) حد الخطأ  ب) فترة الثقة.",
+  "s": "n = 40 ، σ = 2.4<br>خطأ المعاينة = S/√N = 2.4/√40 = 0.38<br>Z(1−α/2) من جدول التوزيع الطبيعي = 1.96<br>حد الخطأ W = Z×S/√N = 1.96×2.4/√40 = 0.744<br>فترة الثقة = [13 − 0.744 ، 13 + 0.744] = [12.256 ، 13.744]<br>أي إننا نثق بنسبة 95% بأن كمية الكربوهيدرات يتراوح وزنها بين 12.256 إلى 13.744.",
+  "exp": "",
+  "badge": ""
+ },
+ {
+  "q": "مثال: اتفق أحد مصدري البيض مع أحد التجار على أن يورد الأخير للأول عددًا من البيض من الحجم الكبير، ولما أحضر التاجر البيض قام المصدر باختيار عينة عشوائية من 100 بيضة فوجد أن متوسط وزن البيضة 67 جرامًا بانحراف معياري للمجتمع 1.6. اختبر فرض العدم بأن متوسط الوزن أقل من أو يساوي 65 جم، علمًا بأن Z₀.₀₅ = 1.645.",
+  "s": "n = 100 ، σ = 1.6 ، x̄ = 67 ، μ ≤ 65 ، α = 0.05<br>(1) فرضية العدم H₀: μ ≤ 65<br>(2) الفرض البديل H₁: μ &gt; 65<br>(3) Z المحسوبة = (x̄ − μ₀)/(σ/√n) = (67 − 65)/(1.6/√100) = 12.5<br>(4) Z الجدولية = Z∝ = Z(0.05/2) = Z(0.025) = 1.64<br>Z المحسوبة &gt; Z الجدولية<br>(5) القرار: نرفض فرضية العدم ونقبل الفرض البديل، أي أن متوسط الوزن أكبر من 65، أي أننا نقبل استلام المنتج عند مستوى معنوية 5%.",
+  "exp": "",
+  "badge": ""
+ },
+ {
+  "q": "مثال: أكدت العديد من الدراسات التي أجريت على مجتمع ما بأن متوسط طول القامة في هذا المجتمع 170.45 سم، وعندما سحب باحث عينة عشوائية منه بلغ حجمها 20 فردًا وجد أن متوسط الطول في العينة هو 172.63 سم بانحراف معياري 4.68 سم. المطلوب التحقق من صحة الفرض الصفري القائل بأن «متوسط الطول في العينة لا يختلف عن متوسط الطول في المجتمع» عند مستوى دلالة 0.05، علمًا بأن t_table = 2.093 عند درجات حرية 19 = 1 − 20.",
+  "s": "n = 20 ، s = 4.68 ، x̄ = 172.63 ، μ = 170.45 ، α = 0.05<br>بما أن تباين المجتمع غير معلوم، فنطبق قانون ت:<br>(1) فرضية العدم H₀: μ = 170.45<br>(2) الفرض البديل H₁: μ ≠ 170.45<br>(3) t_c = (x̄ − μ₀)/(S/√n) = (172.63 − 170.45)/(4.68/√20) = 2.08<br>(4) t الجدولية = ±2.093<br>t_c &lt; t الجدولية<br>(5) القرار: لا توجد فروق ذات دلالة إحصائية بين متوسط العينة ومتوسط المجتمع، وعليه نقبل الفرض الصفري المعطى والقائل أن «متوسط الطول في العينة لا يختلف عن متوسط الطول في المجتمع».",
+  "exp": "",
+  "badge": ""
+ },
+ {
+  "q": "مثال: أرادت باحثة معرفة ما إذا كانت هناك فروق ذات دلالة إحصائية بين الذكور والإناث في السباحة، فقامت بتطبيق اختبار للمهارة على مجموعتين منهما بلغ عدد كل منهما 15، فإذا كان المتوسط الحسابي للذكور 21 وللإناث 18 وكان التباين للذكور 2.5 وللإناث 2.4. ضع الفرض البديل وتحقق منه عند مستوى دلالة 0.05.",
+  "s": "(1) صياغة الفرض: توجد فروق ذات دلالة إحصائية عند مستوى دلالة 0.05 بين الأولاد والبنات في القدرة اللغوية. ويُلاحظ أن العدد متساو.<br>(2) التأكد من شروط وافتراضات تطبيق اختبار «ت»: (أ) الارتباط: لا يوجد ارتباط (أي عينتين مستقلتين). (ب) التجانس: F المحسوبة = التباين الأكبر ÷ التباين الأصغر (ويسمى قانون ف العظمى لهارتلي) = 2.5 ÷ 2.4 = 1.04 ، F الجدولية = 2.35 ، F المحسوبة &lt; F الجدولية ← المجموعتان متجانستان.<br>(3) t_c = (x̄₁ − x̄₂)/√((σ₁² + σ₂²)/(n − 1)) = (21 − 18)/√((2.5 + 2.4)/(15 − 1)) = 3/√(4.9/14) = 5.071<br>(4) t الجدولية = 2.042<br>(5) المقارنة واتخاذ القرار: القيمة المحسوبة (5.071) أكبر من القيمة الجدولية (2.042)، وعليه نقبل الفرض البديل القائل «توجد فروق ذات دلالة إحصائية عند مستوى دلالة 0.05 بين الأولاد والبنات في القدرة اللغوية».",
+  "exp": "",
+  "badge": ""
+ },
+ {
+  "q": "مثال: في بحث هدف إلى معرفة أثر نوع الدراسة على التفكير الابتكاري للطلاب، قام باحث بالمقارنة بين طلاب يستخدمون الكتب المقررة لمادة قواعد بيانات وطلاب مجموعة أخرى يستخدمون المشاريع العلمية لدراسة مادة قواعد البيانات، وذلك وفق الآتي: المجموعة التي تستخدم الكتب المقررة: x̄₁ = 25 ، S1 = 4 ، n1 = 21. المجموعة التي تستخدم المشاريع العلمية: x̄₂ = 32 ، S2 = 5 ، n2 = 18. صيغ الفرض البديل وتحقق منه عند مستوى شك 0.05.",
+  "s": "(1) صياغة الفرض: توجد فروق ذات دلالة إحصائية عند مستوى 0.05 بين الطلاب الذين يستخدمون الكتب المقررة لقواعد البيانات والطلاب الذين يستخدمون المشاريع العلمية لمادة قواعد البيانات.<br>(2) التأكد من شروط وافتراضات تطبيق اختبار «ت»: (أ) الارتباط: لا يوجد ارتباط (أي عينتين مستقلتين)، ويُلاحظ أن العدد غير متساو. (ب) التجانس: F المحسوبة = التباين الأكبر ÷ التباين الأصغر = 25 ÷ 16 = 1.56 ، F الجدولية = 2.20 ، F المحسوبة &lt; F الجدولية ← المجموعتان متجانستان.<br>(3) t_c = (x̄₁ − x̄₂)/√( (n1σ₁² + n2σ₂²)/(n1 + n2 − 2) × (1/n1 + 1/n2) ) = (25 − 32)/√( (21×16 + 18×25)/(21 + 18 − 2) × (1/21 + 1/18) )<br>الشريحة تكتب الناتج = −5.07<br>(4) t الجدولية = 2.042<br>(5) المقارنة واتخاذ القرار: قيمة ت المحسوبة أكبر من قيمة ت الجدولية، وعليه نقبل الفرض البديل القائل توجد فروق ذات دلالة إحصائية عند مستوى 0.05 بين الطلاب الذين يستخدمون الكتب المقررة لمادة قواعد البيانات والطلاب الذين يستخدمون المشاريع العلمية لمادة قواعد البيانات.<br><br><b>ملاحظة من عندنا (مش من الشريحة):</b> إعادة حساب نفس القانون بالأرقام المكتوبة بتطلع ≈ −4.73 مش −5.07 (يبدو إن الرقم 5.07 منقول من مثال الشريحة 25). القرار مايتغيرش لأن 4.73 أكبر من 2.042 برضه.",
+  "exp": "",
+  "badge": ""
+ },
+ {
+  "q": "إذا كانت: N = 6، Σxy = 19، Σx = 10، Σy = 9، Σx² = 20، Σy² = 21. أوجد معامل ارتباط بيرسون ودلالته.",
+  "s": "r_xy = (nΣxy − ΣxΣy)/√(nΣx² − (Σx)²)·√(nΣy² − (Σy)²)<br>= (6×19 − 10×9)/√(6×20 − 100)·√(6×21 − 81)<br>= 24/(√20 × √45) = 0.8<br>الدلالة: <b>طردي قوي</b>.",
+  "exp": "",
+  "badge": ""
+ },
+ {
+  "q": "مثال: إذا كان r₁₂ = 0.78، r₁₃ = 0.52، r₂₃ = 0.31. أوجد الارتباط بين المتغير الأول والثاني باستبعاد الثالث.",
+  "s": "معامل الارتباط الجزئي بين المتغير 1 و2 مع استبعاد أثر المتغير 3:<br>r₁₂.₃ = (r₁₂ − r₁₃×r₂₃)/√((1 − r₁₃²)(1 − r₂₃²))<br>= (0.78 − 0.52×0.31)/√((1 − 0.52²)(1 − 0.31²))<br>= 0.762",
+  "exp": "",
+  "badge": ""
+ },
+ {
+  "q": "مثال: إذا كان r₁₂ = 0.85، r₁₃ = 0.42، r₂₃ = 0.35. أوجد الارتباط بين المتغير الأول والثالث باستبعاد الثاني.",
+  "s": "معامل الارتباط الجزئي بين المتغير 1 و3 مع استبعاد أثر المتغير 2:<br>r₁₃.₂ = (r₁₃ − r₁₂×r₂₃)/√((1 − r₁₂²)(1 − r₂₃²))<br>= (0.42 − 0.85×0.35)/√((1 − 0.85²)(1 − 0.35²))<br>= 0.248",
+  "exp": "",
+  "badge": ""
+ },
+ {
+  "q": "مثال: إذا كان x₁ يمثل الإنفاق الشهري للأسرة و x₂ يمثل دخل الأسرة الشهري و x₃ يمثل عدد أفراد الأسرة، وكانت عينة قوامها 20 أسرة تم الحصول على ما يلي: r₁₂ = 0.85، r₁₃ = 0.35، r₂₃ = 0.21. أوجد معامل الارتباط المتعدد بين الإنفاق الشهري للأسرة مع دخل الأسرة وعدد أفرادها.",
+  "s": "r₁.₂₃ = √( (r₁₂² + r₁₃² − 2r₁₂×r₁₃×r₂₃)/(1 − r₂₃²) )<br>= √( ((0.85)² + (0.35)² − 2×0.85×0.35×0.21)/(1 − (0.21)²) )<br>= 0.868",
+  "exp": "",
+  "badge": ""
+ },
+ {
+  "q": "مثال: البيانات X = 3، 2، 3، 1 و Y = 2، 3، 1، 2.<br>(أ) أوجد معادلة انحدار Y على X.<br>(ب) تنبأ بقيمة Y عندما X = 10.",
+  "s": "Σx = 9 ، Σy = 8 ، Σxy = 17 ، Σx² = 23 ، Σy² = 18 ، n = 4<br>(أ) b = (nΣxy − ΣxΣy)/(nΣx² − (Σx)²) = (4×17 − 8×9)/(4×23 − 81) = −4/11 = −0.36<br>a = ȳ − b x̄ = 2.81<br>Ŷ = 2.81 − 0.36X<br>(ب) الشريحة فيها خانة (ب) فاضية من غير حل مطبوع.",
+  "exp": "",
+  "badge": ""
+ },
+ {
+  "q": "مثال: لدينا البيانات التالية بين عدد ساعات الدراسة X والنتيجة في الاختبار Y: X = 2، 3، 5، 6 و Y = 50، 60، 80، 90. أوجد معادلة الانحدار.",
+  "s": "x̄ = Σx/n = 16/4 = 4 ، ȳ = Σy/n = 280/4 = 70<br>Σxy = 1220 ، Σx² = 74<br>b = (nΣxy − ΣxΣy)/(nΣx² − (Σx)²) = (4×1220 − 16×280)/(4×74 − 256) = 10<br>a = ȳ − b x̄ = 30<br>Ŷ = 30 + 10X",
+  "exp": "",
+  "badge": ""
+ },
+ {
+  "q": "مثال: قدر إنتاج السعودية من البترول عام 1420 إذا كان الإنتاج بالمليون برميل في السنوات السابقة: 1408:15، 1409:17، 1410:20، 1411:23، 1412:26، 1413:30.",
+  "s": "ترميز السنوات: x = −5، −3، −1، 1، 3، 5<br>Σy = 131 ، Σxy = 105 ، Σx² = 70<br>b = Σxy/Σx² = 105/70 = 1.5<br>a = Σy/n = 131/6 = 22 (تقريبًا)<br>Y = 22 + 1.5X<br>سنة 1420 ← X = 19<br>Y = 22 + 1.5×19 = 50.5",
+  "exp": "",
+  "badge": ""
+ },
+ {
+  "q": "مثال: السنوات 2000، 2002، 2004، 2006، 2008 والأرباح 10، 15، 20، 25، 30. أوجد خط الاتجاه وقدّر الأرباح سنة 2014.",
+  "s": "ترميز السنوات: x = −2، −1، 0، 1، 2<br>Σy = 100 ، Σxy = 50 ، Σx² = 10<br>b = Σxy/Σx² = 50/10 = 5<br>a = Σy/n = 100/5 = 20<br>Y = 20 + 5x<br>سنة 2014 ← x = 5 → Y = 20 + 5×5 = 45",
+  "exp": "",
+  "badge": ""
+ },
+ {
+  "q": "مثال: رميت زهرة نرد منتظم مرتين، X متغير عشوائي يعبر عن مجموع الرقمين الظاهرين، مجال تعريفه هو فضاء العينة (فيه 36 نقطة) ومداه المجموعة {2، 3، 4، …، 12}. أوجد التوزيع الاحتمالي للتجربة.",
+  "s": "جدول مجموع الرميتين (6×6) بيدي:<br>P(X=2)=1/36 ، P(X=3)=2/36 ، P(X=4)=3/36 ، P(X=5)=4/36 ، P(X=6)=5/36 ، P(X=7)=6/36 ، P(X=8)=5/36 ، P(X=9)=4/36 ، P(X=10)=3/36 ، P(X=11)=2/36 ، P(X=12)=1/36<br>مجموع الاحتمالات = 36/36 = 1.",
+  "exp": "",
+  "badge": ""
+ },
+ {
+  "q": "مثال: صندوق يحتوي على 10 كرات حمراء و3 كرات سوداء و5 كرات خضراء، سحبت كرة عشوائية. احسب احتمال الكرة المسحوبة: حمراء – سوداء – خضراء.",
+  "s": "عدد الكرات = 10 + 3 + 5 = 18<br>P(حمراء) = 10/18 ، P(سوداء) = 3/18 ، P(خضراء) = 5/18<br>مجموع الاحتمالات = 18/18 = 1.",
+  "exp": "",
+  "badge": ""
+ },
+ {
+  "q": "مثال: صندوق يحتوي على ثلاث بطاقات مرقمة 2، 4، 6. سحبت بطاقتان من الصندوق مع الإرجاع. X متغير عشوائي يعبر عن أكبر الرقمين في الرميتين. أوجد التوزيع الاحتمالي للتجربة.",
+  "s": "فضاء العينة 3×3 = 9 نتائج.<br>X = 2: (2,2) → 1/9<br>X = 4: (2,4)، (4,2)، (4,4) → 3/9<br>X = 6: (2,6)، (6,2)، (4,6)، (6,4)، (6,6) → 5/9",
+  "exp": "",
+  "badge": ""
+ },
+ {
+  "q": "صندوق يحتوي على ثلاث بطاقات مرقمة {4، 5، 6}، سحبت بطاقتان من الصندوق مع الإرجاع. أوجد احتمال حدوث الأحداث التالية: (أ) أن يكون «القيمة المطلقة للفرق بين العددين = 1»  (ب) أن يكون أكبر الرقمين هو 5.",
+  "s": "S = {(4,4)، (4,5)، (4,6)، (5,4)، (5,5)، (5,6)، (6,4)، (6,5)، (6,6)}<br>P(A) = 4/9 ، P(B) = 3/9 ، P(A∩B) = 2/9<br>C = P(A∪B) = P(A) + P(B) − P(A∩B) = 4/9 + 3/9 − 2/9 = 5/9",
+  "exp": "",
+  "badge": ""
+ },
+ {
+  "q": "إذا ألقيت زهري نرد مرة واحدة، فما احتمال ظهور العدد 4 على أحد الوجهين بشرط أن يكون مجموع العددين الظاهرين يساوي 9؟",
+  "s": "A = ظهور 4 على أحد الوجهين = {(1,4)، (2,4)، (3,4)، (5,4)، (6,4)، (4,1)، (4,2)، (4,3)، (4,4)، (4,5)، (4,6)} ← P(A) = 11/36<br>B = مجموع العددين 9 = {(3,6)، (4,5)، (5,4)، (6,3)} ← P(B) = 4/36<br>A∩B = {(4,5)، (5,4)} ← P(A∩B) = 2/36<br>P(B/A) = P(A∩B)/P(A) = (2/36) ÷ (4/36) = 1/2",
+  "exp": "",
+  "badge": ""
+ },
+ {
+  "q": "إذا كان التوزيع الاحتمالي: X = 10، 15، 20، 25 و P(X) = 0.2، 0.4، 0.1، 0.3. احسب التوقع والانحراف المعياري.",
+  "s": "μ = x̄ = ΣX·P(X) = (10×0.2) + (15×0.4) + (20×0.1) + (25×0.3) = 2 + 6 + 2 + 7.5 = 17.5<br>V(X) = σ² = ΣX²·P(X) − μ² = (20 + 90 + 40 + 187.5) − 306.25 = 31.25<br>σ = √31.25 ≈ 5.59",
+  "exp": "",
+  "badge": ""
+ },
+ {
+  "q": "إذا كان r₁₂ = 0.8، r₁₃ = 0.5، r₂₃ = 0.3. أوجد الارتباط بين: (أ) الأول والثاني باستبعاد الثالث (ب) الأول والثالث باستبعاد الثاني (ج) الثالث والثاني باستبعاد الأول.",
+  "s": "(أ) r₁₂.₃ = (r₁₂ − r₁₃×r₂₃)/√((1 − r₁₃²)(1 − r₂₃²)) = (0.8 − 0.5×0.3)/√((1 − 0.25)(1 − 0.09)) = 0.65/√0.6825 ≈ 0.787<br>(ب) r₁₃.₂ = (r₁₃ − r₁₂×r₂₃)/√((1 − r₁₂²)(1 − r₂₃²)) = (0.5 − 0.8×0.3)/√((1 − 0.64)(1 − 0.09)) = 0.26/√0.3276 ≈ 0.454<br>(ج) r₂₃.₁ = (r₂₃ − r₁₂×r₁₃)/√((1 − r₁₂²)(1 − r₁₃²)) = (0.3 − 0.8×0.5)/√((1 − 0.64)(1 − 0.25)) = −0.10/√0.27 ≈ −0.192<br><i>الخيارات في الشريحة فارغة (A–D بلا قيم)، فالحل هنا محسوب بالقانون اللي فوق ومراجَع حسابيًا.</i>",
+  "exp": "",
+  "badge": "إجابة محسوبة عندنا — الخيارات فاضية في المحاضرة"
+ },
+ {
+  "q": "إذا كان r₁₂ = 0.8، r₁₃ = 0.5، r₂₃ = 0.3. أوجد معامل الارتباط المتعدد بين: (أ) الأول مع الثاني والثالث (ب) الأول مع الثالث والثاني (ج) الثالث مع الثاني والأول.",
+  "s": "(أ) r₁.₂₃ = √((r₁₂² + r₁₃² − 2r₁₂r₁₃r₂₃)/(1 − r₂₃²)) = √((0.64 + 0.25 − 0.24)/0.91) = √0.7143 ≈ 0.845<br>(ب) r₁.₃₂ = √((r₁₂² + r₂₃² − 2r₁₂r₂₃r₁₃)/(1 − r₁₃²)) = √((0.64 + 0.09 − 0.24)/0.75) = √0.6533 ≈ 0.808<br>(ج) r₃.₂₁ = √((r₁₃² + r₂₃² − 2r₁₃r₂₃r₁₂)/(1 − r₁₂²)) = √((0.25 + 0.09 − 0.24)/0.36) = √0.2778 ≈ 0.527<br><i>الخيارات في الشريحة فارغة (A–D بلا قيم)، فالحل هنا محسوب بالقانون اللي فوق ومراجَع حسابيًا.</i>",
+  "exp": "",
+  "badge": "إجابة محسوبة عندنا — الخيارات فاضية في المحاضرة"
+ },
+ {
+  "q": "أوجد قيمة k في كل توزيع احتمالي من التوزيعات التالية:<br>(1) X = 0، 1، 2، 3 و P(X) = 1/8، k، 3/8، 1/8<br>(2) X = 0، 1، 2، 3 و P(X) = 2/11، 3/11، k، 3/11<br>(3) X = 0، 1، 2، 3 و P(X) = 0.16، 0.4، k، 0.3<br>(4) X = 0، 1، 2، 3 و P(X) = 0.25، 0.21، 0.43، k",
+  "s": "شرط التوزيع الاحتمالي أن مجموع الاحتمالات = 1:<br>(1) 1/8 + 3/8 + 1/8 = 5/8 ← k = 3/8<br>(2) 2/11 + 3/11 + 3/11 = 8/11 ← k = 3/11<br>(3) 0.16 + 0.4 + 0.3 = 0.86 ← k = 0.14<br>(4) 0.25 + 0.21 + 0.43 = 0.89 ← k = 0.11",
+  "exp": "",
+  "badge": ""
+ },
+ {
+  "q": "إذا كان X متغيرًا عشوائيًا متقطعًا يتبع توزيع برنولي وكان p = 0.6، أوجد دالة الكتلة الاحتمالية ثم احسب التوقع والتباين.",
+  "s": "q = 1 − p = 0.4<br>دالة الكتلة الاحتمالية: P(x) = pˣ·q^(1−x) = 0.6ˣ × 0.4^(1−x)<br>التوقع: E(x) = p = 0.6<br>التباين: V(x) = p·q = 0.6 × 0.4 = 0.24",
+  "exp": "",
+  "badge": ""
+ }
+];;
+
+      // State
+      let score = parseInt(sessionStorage.getItem("stat_score_v1")) || 0;
+      let answersState =
+        JSON.parse(sessionStorage.getItem("stat_answers_v1")) || {};
+
+      function updateScore(points) {
+        score += points;
+        sessionStorage.setItem("stat_score_v1", score);
+        document.getElementById("score-counter").innerText = score;
+      }
+
+      function resetProgress() {
+        sessionStorage.clear();
+        location.reload();
+      }
+
+      function saveAnswer(qId, isCorrect, selectedStr) {
+        answersState[qId] = { correct: isCorrect, selected: selectedStr };
+        sessionStorage.setItem(
+          "stat_answers_v1",
+          JSON.stringify(answersState),
+        );
+      }
+
+      // ================= Rendering: lazy, per-card =================
+      const LABELS = ["أ", "ب", "ج", "د"];
+      const CHUNK = 6;
+      const mounted = { mcq: 0, tf: 0, essay: 0 };
+      const lists = { mcq: mcqData, tf: tfData, essay: essayData, review: [] };
+      let essayAllOpen = false;
+      let observer = null;
+
+      function typeset(nodes) {
+        if (window.MathJax && MathJax.typesetPromise) {
+          try {
+            MathJax.typesetPromise(nodes).catch(function () {});
+          } catch (e) {}
+        }
+      }
+
+      function esc(s) {
+        return String(s == null ? "" : s)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function hintBlock(qId, hint) {
+        return (
+          '<div id="hint-' + qId + '" class="hidden mb-4 p-3 bg-yellow-50 dark:bg-yellow-900/20 text-yellow-900 dark:text-yellow-200 rounded-xl text-xs sm:text-sm border border-yellow-200 dark:border-yellow-700/50 leading-relaxed"><span class="ml-1">💡</span> <span class="math-text">' +
+          (hint || "راجع القوانين المرتبطة بالسؤال.") +
+          "</span></div>"
+        );
+      }
+
+      function explanationBlock(state, isCorrect, q) {
+        if (!state) return "";
+        var tone = isCorrect
+          ? "bg-green-50 dark:bg-green-900/20 border-green-300 dark:border-green-800 text-green-900 dark:text-green-300"
+          : "bg-red-50 dark:bg-red-900/20 border-red-300 dark:border-red-800 text-red-900 dark:text-red-300";
+        var head = isCorrect ? "✅ إجابة صحيحة" : "❌ إجابة خاطئة — الإجابة الصحيحة موضّحة بالأخضر";
+        var body = "";
+        if (q.h) {
+          body +=
+            '<p class="text-xs sm:text-sm leading-relaxed bg-white/60 dark:bg-slate-800/60 p-3 rounded-lg border border-slate-200/50 dark:border-slate-700/50"><strong>ليه؟</strong> <span class="math-text">' +
+            q.h +
+            "</span></p>";
+        }
+        if (q.lec) {
+          body +=
+            '<p class="text-xs sm:text-sm leading-relaxed mt-2 bg-white/60 dark:bg-slate-800/60 p-3 rounded-lg border border-slate-200/50 dark:border-slate-700/50"><strong>من المحاضرة:</strong> <span class="math-text">' +
+            q.lec +
+            "</span></p>";
+        }
+        return '<div class="mt-4 p-4 rounded-xl border ' + tone + '"><h4 class="font-bold text-sm sm:text-base mb-2">' + head + "</h4>" + body + "</div>";
+      }
+
+      // ---------- MCQ card ----------
+      function cardMCQ(idx) {
+        var q = mcqData[idx];
+        var qId = "mcq_" + idx;
+        var state = answersState[qId];
+        var optsHtml = "";
+
+        q.o.forEach(function (opt, optIdx) {
+          var isAns = optIdx === q.a;
+          var label = LABELS[optIdx] || "";
+          var btnClass =
+            "w-full text-right p-3 sm:p-4 border rounded-xl transition-all font-bold outline-none flex items-center gap-3 text-sm sm:text-base overflow-hidden ";
+          var labelClass =
+            "px-2.5 py-0.5 rounded text-xs sm:text-sm font-extrabold border shrink-0 ";
+
+          if (state) {
+            if (isAns) {
+              btnClass +=
+                "bg-green-50 dark:bg-green-900/30 border-green-500 text-green-900 dark:text-green-300 shadow-sm";
+              labelClass +=
+                "bg-green-200 dark:bg-green-800 border-green-300 dark:border-green-700 text-green-800 dark:text-green-100";
+            } else if (state.selected === opt) {
+              btnClass +=
+                "bg-red-50 dark:bg-red-900/30 border-red-400 text-red-800 dark:text-red-300 line-through opacity-80";
+              labelClass +=
+                "bg-red-200 dark:bg-red-800 border-red-300 dark:border-red-700 text-red-800 dark:text-red-100";
+            } else {
+              btnClass +=
+                "bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700 text-slate-400 dark:text-slate-500 opacity-60 cursor-not-allowed";
+              labelClass +=
+                "bg-slate-100 dark:bg-slate-700 border-slate-200 dark:border-slate-600 text-slate-400 dark:text-slate-500";
+            }
+          } else {
+            btnClass +=
+              "bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:border-blue-400 dark:hover:border-blue-500 hover:bg-blue-50 dark:hover:bg-slate-700 cursor-pointer";
+            labelClass +=
+              "bg-slate-100 dark:bg-slate-700 border-slate-200 dark:border-slate-600 text-slate-600 dark:text-slate-400";
+          }
+
+          optsHtml +=
+            '<button ' +
+            (state ? "disabled" : "") +
+            ' onclick="handleMCQ(' +
+            idx +
+            "," +
+            optIdx +
+            ')" class="' +
+            btnClass +
+            '"><span class="' +
+            labelClass +
+            '">' +
+            label +
+            '</span><span class="math-text">' +
+            opt +
+            "</span></button>";
+        });
+
+        var isCorrect = state ? state.selected === q.o[q.a] : false;
+
+        return (
+          '<div id="card-' +
+          qId +
+          '" class="question-card bg-white dark:bg-slate-800 rounded-2xl shadow-sm p-4 sm:p-6 border border-slate-200 dark:border-slate-700">' +
+          '<div class="flex justify-between items-start mb-4 sm:mb-5 gap-3">' +
+          '<h3 class="text-sm sm:text-lg font-bold text-slate-800 dark:text-slate-200 leading-loose">' +
+          '<span class="text-white bg-blue-500 dark:bg-blue-600 px-2.5 py-0.5 rounded-lg ml-2 text-xs sm:text-sm">' +
+          (idx + 1) +
+          "</span> " +
+          '<span class="math-text">' +
+          q.q +
+          "</span></h3>" +
+          '<button onclick="toggleHint(\'' +
+          qId +
+          "')\" class=\"" +
+          (!q.hint || state ? "hidden" : "block") +
+          ' text-xs bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 px-3 py-1.5 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-600 transition whitespace-nowrap border border-slate-200 dark:border-slate-600 font-medium">💡 تلميح</button>' +
+          "</div>" +
+          hintBlock(qId, q.hint) +
+          '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
+          optsHtml +
+          "</div>" +
+          explanationBlock(state, isCorrect, q) +
+          "</div>"
+        );
+      }
+
+      // ---------- TF card ----------
+      function cardTF(idx) {
+        var q = tfData[idx];
+        var qId = "tf_" + idx;
+        var state = answersState[qId];
+
+        function renderBtn(isTrueBtn) {
+          var isAns = isTrueBtn === q.a;
+          var label = isTrueBtn ? "صح ✔" : "خطأ ✖";
+          var btnClass =
+            "w-full text-center p-3 sm:p-4 border rounded-xl transition-all font-bold text-sm sm:text-base outline-none overflow-hidden ";
+          if (state) {
+            if (isAns) {
+              btnClass +=
+                "bg-green-50 dark:bg-green-900/30 border-green-500 text-green-900 dark:text-green-300";
+            } else if (state.selected === isTrueBtn) {
+              btnClass +=
+                "bg-red-50 dark:bg-red-900/30 border-red-400 text-red-800 dark:text-red-300 opacity-80";
+            } else {
+              btnClass +=
+                "bg-slate-50 dark:bg-slate-800/50 border-slate-200 dark:border-slate-700 text-slate-400 dark:text-slate-500 opacity-60 cursor-not-allowed";
+            }
+          } else {
+            btnClass +=
+              "bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 hover:border-green-400 dark:hover:border-green-500 hover:bg-green-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 cursor-pointer";
+          }
+          return (
+            '<button ' +
+            (state ? "disabled" : "") +
+            ' onclick="handleTF(' +
+            idx +
+            "," +
+            isTrueBtn +
+            ')" class="' +
+            btnClass +
+            '">' +
+            label +
+            "</button>"
+          );
+        }
+
+        var isCorrect = state ? state.selected === q.a : false;
+
+        return (
+          '<div id="card-' +
+          qId +
+          '" class="question-card bg-white dark:bg-slate-800 rounded-2xl shadow-sm p-4 sm:p-6 border border-slate-200 dark:border-slate-700">' +
+          '<div class="flex justify-between items-start mb-4 gap-3">' +
+          '<h3 class="text-sm sm:text-base font-bold text-slate-800 dark:text-slate-200 leading-loose">' +
+          '<span class="text-white bg-green-500 dark:bg-green-600 px-2 py-0.5 rounded ml-2 text-xs">' +
+          (idx + 1) +
+          "</span> " +
+          '<span class="math-text">' +
+          q.q +
+          "</span></h3>" +
+          '<button onclick="toggleHint(\'' +
+          qId +
+          "')\" class=\"" +
+          (!q.hint || state ? "hidden" : "block") +
+          ' text-xs bg-slate-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 px-2 py-1 rounded hover:bg-slate-200 dark:hover:bg-slate-600 transition border border-slate-200 dark:border-slate-600">💡 تلميح</button>' +
+          "</div>" +
+          hintBlock(qId, q.hint) +
+          '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3">' +
+          renderBtn(true) +
+          renderBtn(false) +
+          "</div>" +
+          explanationBlock(state, isCorrect, q) +
+          "</div>"
+        );
+      }
+
+      // ---------- Essay card ----------
+      function cardEssay(idx) {
+        var q = essayData[idx];
+        var qId = "essay_" + idx;
+        var state = answersState[qId];
+        var open = !!state || essayAllOpen;
+
+        var answer = "";
+        if (open) {
+          answer =
+            '<div id="sol-' +
+            qId +
+            '" class="p-4 sm:p-5 bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-slate-700 rounded-xl mt-4">' +
+            '<h4 class="font-bold text-sm text-slate-500 dark:text-slate-400 mb-3 border-b border-slate-200 dark:border-slate-700 pb-2">الإجابة</h4>' +
+            '<div class="answer-box essay-text text-slate-800 dark:text-slate-200 text-sm sm:text-base leading-loose text-right" dir="rtl">' +
+            q.s +
+            "</div>" +
+            (q.exp
+              ? '<div class="mt-4 pt-3 border-t border-slate-200 dark:border-slate-700"><h4 class="font-bold text-sm text-slate-500 dark:text-slate-400 mb-2">الشرح</h4><div class="answer-box essay-text text-slate-700 dark:text-slate-300 text-sm sm:text-base leading-loose text-right" dir="rtl">' +
+                q.exp +
+                "</div></div>"
+              : "") +
+            "</div>";
+        }
+
+        return (
+          '<div id="card-' +
+          qId +
+          '" class="question-card bg-white dark:bg-slate-800 rounded-2xl shadow-sm p-5 sm:p-8 border-r-4 border-blue-500 border-y border-l border-slate-200 dark:border-slate-700 dark:border-r-blue-500">' +
+          '<h3 class="text-sm sm:text-lg font-bold text-slate-800 dark:text-slate-200 leading-loose mb-5">' +
+          '<span class="text-blue-600 dark:text-blue-300 bg-blue-50 dark:bg-blue-900/30 px-2 py-1 rounded text-xs ml-2 border border-blue-100 dark:border-blue-800">سؤال ' +
+          (idx + 1) +
+          "</span> " +
+          '<span class="math-text">' +
+          q.q +
+          "</span></h3>" +
+          (open
+            ? ""
+            : '<button onclick="showEssay(' +
+              idx +
+              ')" class="w-full bg-slate-50 dark:bg-slate-700/50 text-blue-600 dark:text-blue-400 font-bold py-3 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-700 transition border border-slate-200 dark:border-slate-600 text-sm sm:text-base">إظهار الإجابة</button>') +
+          answer +
+          "</div>"
+        );
+      }
+
+      function cardFor(tab, idx) {
+        var out = tab === "mcq" ? cardMCQ(idx) : tab === "tf" ? cardTF(idx) : cardEssay(idx);
+        var data = tab === "mcq" ? mcqData : tab === "tf" ? tfData : essayData;
+        var q = data[idx];
+        var badge = q.badge
+          ? '<div class="mb-3"><span class="inline-block text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded bg-amber-50 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 border border-amber-300 dark:border-amber-700">\uD83E\uDDEE ' + q.badge + '</span></div>'
+          : '<div class="mb-3"><span class="inline-block text-[10px] sm:text-xs font-bold px-2 py-0.5 rounded bg-emerald-50 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">\uD83D\uDCD8 من بنك الدكتور</span></div>';
+        return out.replace(/(<div id="card-[^"]+"[^>]*>)/, '$1' + badge);
+      }
+
+      // ---------- Lazy mounting ----------
+      function ensureObserver() {
+        if (!observer) {
+          observer = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (e) {
+                if (!e.isIntersecting) return;
+                var id = e.target.id || "";
+                var tab = id.replace("sentinel-", "");
+                if (lists[tab]) {
+                  observer.unobserve(e.target);
+                  appendChunk(tab);
+                }
+              });
+            },
+            { rootMargin: "900px 0px" },
+          );
+        }
+        return observer;
+      }
+
+      function appendChunk(tab) {
+        var data = lists[tab];
+        var container = document.getElementById(tab + "-container");
+        var start = mounted[tab];
+        if (!container || start >= data.length) return;
+        var end = Math.min(start + CHUNK, data.length);
+        var html = "";
+        for (var i = start; i < end; i++) html += cardFor(tab, i);
+
+        var sentinel = document.getElementById("sentinel-" + tab);
+        if (sentinel) sentinel.remove();
+        container.insertAdjacentHTML("beforeend", html);
+        mounted[tab] = end;
+
+        var nodes = Array.prototype.slice.call(container.children, start, end);
+        typeset(nodes);
+
+        if (end < data.length) {
+          var s = document.createElement("div");
+          s.id = "sentinel-" + tab;
+          s.className =
+            "h-1 w-full " + (tab === "tf" ? "col-span-full" : "");
+          container.appendChild(s);
+          ensureObserver().observe(s);
+        }
+      }
+
+      function mountTab(tab) {
+        if (mounted[tab] > 0) return;
+        appendChunk(tab);
+      }
+
+      function refreshCard(tab, idx) {
+        var qId = tab + "_" + idx;
+        var el = document.getElementById("card-" + qId);
+        if (!el) return;
+        var tmp = document.createElement("div");
+        tmp.innerHTML = cardFor(tab, idx);
+        var fresh = tmp.firstElementChild;
+        el.replaceWith(fresh);
+        typeset([fresh]);
+      }
+
+      // ---------- Interaction ----------
+      function handleMCQ(idx, optIdx) {
+        var q = mcqData[idx];
+        var qId = "mcq_" + idx;
+        if (answersState[qId]) return;
+        var isCorrect = optIdx === q.a;
+        saveAnswer(qId, isCorrect, q.o[optIdx]);
+        if (isCorrect) updateScore(5);
+        refreshCard("mcq", idx);
+      }
+
+      function handleTF(idx, val) {
+        var q = tfData[idx];
+        var qId = "tf_" + idx;
+        if (answersState[qId]) return;
+        var isCorrect = val === q.a;
+        saveAnswer(qId, isCorrect, val);
+        if (isCorrect) updateScore(5);
+        refreshCard("tf", idx);
+      }
+
+      function showEssay(idx) {
+        var qId = "essay_" + idx;
+        saveAnswer(qId, true, "viewed");
+        refreshCard("essay", idx);
+      }
+
+      function revealAllEssays() {
+        essayAllOpen = !essayAllOpen;
+        var btn = document.getElementById("essay-reveal-all");
+        if (btn) btn.innerText = essayAllOpen ? "إخفاء كل الإجابات" : "إظهار كل الإجابات";
+        for (var i = 0; i < mounted.essay; i++) refreshCard("essay", i);
+      }
+
+
+      function jumpTo(tab, idx) {
+        switchTab(tab);
+        var guard = 0;
+        while (mounted[tab] <= idx && guard++ < 80) appendChunk(tab);
+        setTimeout(function () {
+          var el = document.getElementById("card-" + tab + "_" + idx);
+          if (el) {
+            el.scrollIntoView({ block: "center" });
+            el.classList.add("ring-4", "ring-blue-400");
+            setTimeout(function () { el.classList.remove("ring-4", "ring-blue-400"); }, 2500);
+          }
+        }, 200);
+      }
+
+      function toggleHint(qId) {
+        var el = document.getElementById("hint-" + qId);
+        if (el) el.classList.toggle("hidden");
+      }
+
+      function switchTab(tabId) {
+        document.querySelectorAll(".tab-btn").forEach(function (btn) {
+          btn.classList.remove("active");
+        });
+        var t = document.getElementById("tab-" + tabId);
+        if (t) t.classList.add("active");
+        document.querySelectorAll(".tab-content").forEach(function (c) {
+          c.classList.add("hidden");
+        });
+        var c = document.getElementById("content-" + tabId);
+        if (c) c.classList.remove("hidden");
+        if (lists[tabId]) mountTab(tabId);
+      }
+
+      // ---------- Init ----------
+      function initCounts() {
+        var set = function (id, n) {
+          var el = document.getElementById(id);
+          if (el) el.innerText = el.innerText.replace(/\(\d+\)/, "(" + n + ")");
+        };
+        set("tab-mcq", mcqData.length);
+        set("tab-tf", tfData.length);
+        set("tab-essay", essayData.length);
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        document.getElementById("score-counter").innerText = score;
+        initCounts();
+        mountTab("mcq");
+      });
+
+    </script>
+  </body>
+</html>
+
